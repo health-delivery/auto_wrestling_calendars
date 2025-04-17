@@ -1,6 +1,5 @@
 import requests
 
-# from bs4 import BeautifulSoup
 from gcsa.google_calendar import GoogleCalendar
 from datetime import datetime
 from pytz import timezone
@@ -18,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 
 def get_events_list(config):
-    schedule = requests.get(config["schedule_url"])
+    schedule = requests.get(config["url"])
     events = schedule.json()["events"]
     # possible that not all will have start time I think
     # calendar = [(event["displayName"], datetime.fromtimestamp(event["startTime"]).astimezone(timezone("Asia/Tokyo")), event["description"], event["labels"]) for event in events]
@@ -60,7 +59,7 @@ def add_events_to_gcal(events_list, config):
                 == event_matcher
             ]
         ):
-            print(f"Creating new event {event_name}")
+            logger.info(f"Creating new event {event_name}")
             cal_event = Event(
                 event_name,
                 start=event["startTime"],
@@ -71,7 +70,7 @@ def add_events_to_gcal(events_list, config):
             g_cal.add_event(cal_event, calendar_id=cal_id)
         # # assuming at most one matched existing event (see the [0])
         elif event["description"] != matched_existing_event[0].description:
-            print(f"Updating description for {event_name}")
+            logger.info(f"Updating description for {event_name}")
             matched_existing_event[0].description = event["description"]
         elif (
             minutes_before_popup_reminder is not None
@@ -83,7 +82,7 @@ def add_events_to_gcal(events_list, config):
                 != minutes_before_popup_reminder
             )
         ):
-            print(
+            logger.info(
                 f"Updating reminder time for {event_name} from {matched_existing_event[0].minutes_before_popup_reminder if matched_existing_event[0].reminders else None} to {minutes_before_popup_reminder}"
             )
             matched_existing_event[0].add_popup_reminder(minutes_before_popup_reminder)
