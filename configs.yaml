@@ -1,0 +1,25 @@
+credentials_path: client_secret_987751796245-uep7g5m3jjfjbov5tldi9s74hatmkjm5.apps.googleusercontent.com.json
+wrestle_calendar: 
+  cal_name: Wrestling Events
+  cal_id: 784c2674ec8b7f64f7fde1aa783119ac7ef69b8cf1242ecc832ab44e6b3cd01f@group.calendar.google.com
+  wrestle_universe_url: https://api.wrestle-universe.com/v1/events?al=en&labels=schedule&pageSize=24
+  noah:
+    name: NOAH
+  tjpw:
+    name: TJPW
+    reminder: 10
+  stardom:
+    name: Stardom
+    months_to_scrape: 2
+  ddt:
+    name: DDT
+  marigold:
+    name: Marigold
+  senjo:
+    name: Sendai Girls
+    reminder: 10
+  UNK:
+    name: UNK
+
+  
+
