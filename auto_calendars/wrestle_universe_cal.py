@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 
 def get_events_list(config):
-    schedule = requests.get(config["url"])
+    schedule = requests.get(config["wrestle_universe_url"])
     events = schedule.json()["events"]
     # possible that not all will have start time I think
     # calendar = [(event["displayName"], datetime.fromtimestamp(event["startTime"]).astimezone(timezone("Asia/Tokyo")), event["description"], event["labels"]) for event in events]
@@ -26,7 +26,7 @@ def get_events_list(config):
             timezone("Asia/Tokyo")
         )
         event["location"] = event["labels"]["venue"]
-        event["promotion"] = event["labels"]["group"]
+        event["promotion"] = event["labels"].get("group", "UNK")
     return events
 
 
@@ -41,6 +41,10 @@ def add_events_to_gcal(events_list, config):
         _ for _ in g_cal.get_events(calendar_id=cal_id, time_min=datetime.now())
     ]
     for event in events_list:
+        required_keys = {"displayName", "startTime", "location", "description"}
+        if not required_keys.intersection(set(event.keys())) == required_keys:
+            raise ValueError(f"Event must have keys containing {required_keys}")
+
         event_name = f"[{config[event['promotion']]['name']}] {event['displayName']}"
         event_matcher = event_name + event["startTime"].astimezone(
             timezone("US/Pacific")
