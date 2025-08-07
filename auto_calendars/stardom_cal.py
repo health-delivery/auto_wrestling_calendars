@@ -1,3 +1,12 @@
+'''
+Filename: c:\Users\Ryan\Documents\Python Projects\auto_calendars\auto_calendars\stardom_cal.py
+Path: c:\Users\Ryan\Documents\Python Projects\auto_calendars\auto_calendars
+Created Date: Thursday, April 17th 2025, 12:10:00 am
+Author: Ryan Mai
+
+Copyright (c) 2025 Your Company
+'''
+
 from datetime import datetime, timedelta
 import json
 from bs4 import BeautifulSoup
@@ -99,6 +108,8 @@ def scrape_events(config, month_str):
                                     ja_en_dict[_.text]
                                     if _.text in ja_en_dict.keys()
                                     else _.text
+
+
                                 )
                                 for _ in match.find(
                                     class_="match_block_column"

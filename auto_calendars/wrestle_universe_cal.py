@@ -8,6 +8,7 @@ from gcsa.event import Event
 
 import logging
 
+logging.basicConfig(filename="wu_cal.log", filemode="a", level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
 # HOME_URL = "https://www.wrestle-universe.com/en/lives?labels=schedule"
@@ -58,7 +59,7 @@ def add_events_to_gcal(events_list, config):
             matched_existing_event := [
                 e
                 for e in existing_events
-                if e.summary
+                if (e.summary or "")  # fills None with ""
                 + e.start.astimezone(timezone("US/Pacific")).strftime("%Y%m%d")
                 == event_matcher
             ]
@@ -76,6 +77,7 @@ def add_events_to_gcal(events_list, config):
         elif event["description"] != matched_existing_event[0].description:
             logger.info(f"Updating description for {event_name}")
             matched_existing_event[0].description = event["description"]
+            g_cal.update_event(matched_existing_event[0], calendar_id=cal_id)
         elif (
             minutes_before_popup_reminder is not None
             and not matched_existing_event[0].reminders
@@ -104,3 +106,4 @@ if __name__ == "__main__":
         config["wrestle_calendar"]["credentials_path"] = config["credentials_path"]
         config = config["wrestle_calendar"]
     main(config)
+    print("done")
